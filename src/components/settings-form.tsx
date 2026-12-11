@@ -7,6 +7,9 @@ import type {
 } from '../utils/types';
 import { RadioGroup } from './radio-group';
 
+// Mac uses Control+Shift: Chrome swallows Option+letter as text input (⌥T = †).
+const isMac = /Mac/i.test(navigator.platform);
+
 export function SettingsForm({
   settings,
   onChange,
@@ -83,7 +86,9 @@ export function SettingsForm({
       <section style={{ marginBottom: 16 }}>
         <div style={{ fontWeight: 600, marginBottom: 4 }}>Sorting shortcuts</div>
         <div style={{ color: '#5f6368', marginBottom: 6 }}>
-          Alt+T by title · Alt+U by URL
+          {isMac
+            ? '⌃⇧T by title · ⌃⇧U by URL'
+            : 'Alt+T by title · Alt+U by URL'}
         </div>
         <button
           onClick={() =>

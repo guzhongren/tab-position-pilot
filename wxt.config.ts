@@ -13,11 +13,12 @@ export default defineConfig({
     // key: '<public key Base64>',
     commands: {
       'sort-by-title': {
-        suggested_key: { default: 'Alt+T' },
+        // Option+letter is swallowed as text input on macOS, so use Control+Shift there.
+        suggested_key: { default: 'Alt+T', mac: 'MacCtrl+Shift+T' },
         description: 'Sort tabs by title',
       },
       'sort-by-url': {
-        suggested_key: { default: 'Alt+U' },
+        suggested_key: { default: 'Alt+U', mac: 'MacCtrl+Shift+U' },
         description: 'Sort tabs by URL',
       },
     },
