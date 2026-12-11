@@ -38,6 +38,22 @@ describe('handleNewTab', () => {
     expect(moved.index).toBe(2);
   });
 
+  it('should use the no-opener position when Chrome sets openerTabId on a Ctrl+T tab given the new tab page url', async () => {
+    await settingsItem.setValue({
+      ...DEFAULT_SETTINGS,
+      newTabPositionWithOpener: 'leftOfOpener',
+      newTabPositionNoOpener: 'first',
+    });
+    await chromeMock.tabs.create({ url: 'https://a.com', index: 0 });
+    const opener = await chromeMock.tabs.create({ url: 'https://b.com', index: 1 });
+    const newTab = await chromeMock.tabs.create({
+      url: 'chrome://newtab/', openerTabId: opener.id, index: 2,
+    });
+    await handleNewTab(newTab);
+    const moved = await chromeMock.tabs.get(newTab.id);
+    expect(moved.index).toBe(0);
+  });
+
   it('should deactivate the new tab when activation is background given an active new tab', async () => {
     await settingsItem.setValue({ ...DEFAULT_SETTINGS, newTabActivation: 'background' });
     const opener = await chromeMock.tabs.create({ url: 'https://a.com', index: 0 });

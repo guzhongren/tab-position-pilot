@@ -6,7 +6,15 @@ export interface NewTabLike {
   active: boolean;
   openerTabId?: number;
   windowId: number;
+  url?: string;
+  pendingUrl?: string;
 }
+
+// Chrome sets openerTabId on Ctrl+T / new tab button tabs too (crbug 406427231),
+// so the new tab page is the only thing separating them from link-opened tabs.
+// ponytail: heuristic — a custom (extension) new tab page falls back to link-open handling.
+const isNewTabPage = (tab: NewTabLike) =>
+  [tab.url, tab.pendingUrl].some(u => u?.startsWith('chrome://newtab'));
 
 export async function handleNewTab(tab: NewTabLike) {
   if (tab.id == null) return;
@@ -18,7 +26,7 @@ export async function handleNewTab(tab: NewTabLike) {
     chrome.tabs.update(tab.id, { active: true }).catch(() => {});
   }
 
-  const hasOpener = tab.openerTabId != null;
+  const hasOpener = tab.openerTabId != null && !isNewTabPage(tab);
   const pos = hasOpener
     ? settings.newTabPositionWithOpener
     : settings.newTabPositionNoOpener;
