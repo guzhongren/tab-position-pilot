@@ -3,7 +3,7 @@ import { defineConfig } from 'wxt';
 export default defineConfig({
   srcDir: 'src',
   modules: ['@wxt-dev/module-react'],
-  manifest: {
+  manifest: ({ browser }) => ({
     name: 'Tab Position Pilot',
     description:
       'Precise control over new tab position, close activation and tab sorting.',
@@ -20,5 +20,16 @@ export default defineConfig({
         description: 'Sort tabs by URL',
       },
     },
-  },
+    ...(browser === 'firefox'
+      ? {
+          browser_specific_settings: {
+            gecko: {
+              // TODO: replace with your own stable id before publishing to AMO
+              id: 'tab-position-pilot@example.com',
+              data_collection_permissions: { required: ['none'] },
+            },
+          },
+        }
+      : {}),
+  }),
 });
