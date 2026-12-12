@@ -6,7 +6,9 @@
 
   "schedule": ["every weekend"],
   "pruneStaleBranches": true,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "labels": ["dependencies"],
 
   "packageRules": [
