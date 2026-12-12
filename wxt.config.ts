@@ -8,9 +8,7 @@ export default defineConfig({
     description:
       'Precise control over new tab position, close activation and tab sorting.',
     permissions: ['tabs', 'storage'],
-    // Fill in the public key Base64 for P3-3 multi-device sync verification.
-    // Leave empty until then.
-    // key: '<public key Base64>',
+    key: 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAro6XQE2tCUqqTIph50+0+abpCdWk14NXYjPDOnGzRDUZyDL0MPqERPWof5KTlqMvOpixPRKv/vVSwnOcD/SPGNMYzHVn+z6JIgNHz9Ab06lunND5gNl418+f0yRYDeeeU1afmka4rhpAzQJ2VIJ5pS/jD9hM2eAs9JighlmiDjFVfMfWsUBuk6GBcKdU3FbhV17dIoNtECUfYY5qb6ga4YidZ/YykrmnEA0Z5LtRD2aWYx9VWxEWm9M3YYZCjCJsEm2FEA8sgh2CBJ2ClmxseE+/lcfhwyu+Hj+XhM7zPzuxQJU98oBv/nucGAsaPE5I5XNFE2EYYWVGRtq0Mtz3vwIDAQAB',
     commands: {
       'sort-by-title': {
         // Option+letter is swallowed as text input on macOS, so use Control+Shift there.
