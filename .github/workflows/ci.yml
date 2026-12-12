@@ -62,5 +62,7 @@ jobs:
         with: { node-version: 22.x, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm zip
+      - run: pnpm exec wxt zip -b firefox
+      - run: pnpm exec wxt zip -b edge
       - run: gh release create "$GITHUB_REF_NAME" .output/*.zip --generate-notes
         env: { GH_TOKEN: "${{ github.token }}" }
