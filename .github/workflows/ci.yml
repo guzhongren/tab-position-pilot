@@ -1,7 +1,6 @@
 name: ci
 on: [push, pull_request]
 
-# This repo is sha256; checkout's `git init` must match it and must fetch by ref (by-OID fetch is unsupported)
 env:
   GIT_DEFAULT_HASH: sha256
 
@@ -9,7 +8,6 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     steps:
-      # sha256 repo: GitHub rejects checkout's by-OID fetch, so fetch by ref
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref }}" }
       - uses: pnpm/action-setup@v4
@@ -23,7 +21,6 @@ jobs:
   integration:
     runs-on: ubuntu-latest
     steps:
-      # sha256 repo: GitHub rejects checkout's by-OID fetch, so fetch by ref
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref }}" }
       - uses: pnpm/action-setup@v4
@@ -36,7 +33,6 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     steps:
-      # sha256 repo: GitHub rejects checkout's by-OID fetch, so fetch by ref
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref }}" }
       - uses: pnpm/action-setup@v4
@@ -54,7 +50,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
-      # sha256 repo: GitHub rejects checkout's by-OID fetch, so fetch by ref
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref }}" }
       - uses: pnpm/action-setup@v4
