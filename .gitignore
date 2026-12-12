@@ -5,7 +5,6 @@ node_modules/
 coverage/
 test-results/
 playwright-report/
-popup-preview.png
 .remember/
 *.log
 .DS_Store
